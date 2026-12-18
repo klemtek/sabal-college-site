@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counselor partner portal · Sabal College Advising</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-root="../" data-page="join">
+<div id="site-head"></div>
+<section class="login-band" id="gate">
+  <div class="wrap login-grid">
+    <div>
+      <p class="kicker" style="color:var(--gold)">Sabal coaches</p>
+      <h1 style="color:#fff">Coach compensation and revenue share</h1>
+      <p class="lede" style="color:#c9d3de">After you sign up and we've talked, we'll send you the partner password. Not signed up yet? <a href="../join.html#signup" style="color:var(--gold)">Sign up as a counselor</a>.</p>
+    </div>
+    <form class="card login-card" id="unlock">
+      <label>Partner password<input id="pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" style="width:100%">Unlock</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="small" style="margin:10px 0 0">This page is encrypted. Without the password, the numbers can't be read, even in the page source.</p>
+    </form>
+  </div>
+</section>
+<section id="content" hidden style="padding-top:40px"><div class="wrap" id="secret"></div></section>
+<div id="site-foot"></div>
+<script src="../assets/js/site.js"></script>
+<script>{
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function unlock(pw){
+    const d = await (await fetch("revshare.enc.json", {cache:"no-store"})).json();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(d.salt), iterations:d.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(d.iv)}, key, b64(d.ct));
+    return new TextDecoder().decode(pt);
+  }
+  document.getElementById("unlock").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = document.getElementById("err"); err.textContent = "Checking…";
+    try {
+      const html = await unlock(document.getElementById("pw").value);
+      document.getElementById("secret").innerHTML = html;   // our own encrypted content
+      document.getElementById("gate").hidden = true;
+      document.getElementById("content").hidden = false;
+      err.textContent = "";
+    } catch { err.textContent = "That password didn't work."; }
+    document.getElementById("pw").value = "";
+  });
+}</script>
+</body>
+</html>

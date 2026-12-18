@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counselor portal · Sabal College Advising</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="view" id="today">
+      <div class="topline"><div><p class="kicker" style="margin:0" id="role-line">Counselor</p><h1 id="hello">Good afternoon</h1></div><span class="sample">Preview with sample data</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Students in your groups</div><div class="v" id="k-fam">0</div><div class="s" id="k-fam-s"></div></div>
+        <div class="kpi"><div class="l">Booked this week</div><div class="v" id="k-week">0 h</div><div class="bar"><i id="k-week-bar"></i></div><div class="s">Weekly cap 30 hours</div></div>
+        <div class="kpi"><div class="l">Students behind pace</div><div class="v" id="k-warn">0</div><div class="s">Flag for a pod check-in</div></div>
+        <div class="kpi"><div class="l">Reviews waiting</div><div class="v">4</div><div class="s">Oldest: 1 business day</div></div>
+      </div>
+      <div class="panels">
+        <div class="panel"><h2>Today and tomorrow</h2><ul class="list" id="sessions"></ul></div>
+        <div class="panel"><h2>Review queue</h2><ul class="list">
+          <li><span>Personal statement, draft 3<small>Ava Martinez · Senior pod B2</small></span><span class="pill g">Due Fri</span></li>
+          <li><span>College list v2<small>Noah Bennett · Senior pod B1</small></span><span class="pill g">Due Fri</span></li>
+          <li><span>SSAR check<small>Lily Tran · Florida Fast Track</small></span><span class="pill">Due Mon</span></li>
+          <li><span>Signature Review<small>Caleb Price · Bonni</small></span><span class="pill">Due Mon</span></li></ul></div>
+      </div>
+    </div>
+
+    <div class="view" id="caseload">
+      <div class="topline"><h1>Your groups</h1><span class="sample">Sample data</span></div>
+      <div class="panel scroll"><table><thead><tr><th>Group</th><th>Program</th><th>Seats</th><th>Progress</th><th>Next session</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+      <p class="small">Progress turns gold when more than a quarter of the group is behind on that week's deliverable.</p>
+    </div>
+
+    <div class="view" id="lab">
+      <div class="topline"><h1>Curriculum</h1><span class="sample">Sample data</span></div>
+      <div class="panels"><div class="panel"><h2>Senior Application Program, Summer B</h2><ul class="list">
+        <li><span>Seats filled<small>Cap 16, four pods of 4</small></span><span class="pill t">15 of 16</span></li>
+        <li><span>Weekly workshop<small>Thursdays 7:00 pm · 90 min</small></span><span class="pill">12 weeks</span></li>
+        <li><span>Essay pods<small>Four pods, 45 min each, weekly</small></span><span class="pill">Tue and Wed</span></li>
+        <li><span>Coach time budget<small>18 live + 36 pods + 46 feedback and prep</small></span><span class="pill">~100 h</span></li></ul></div>
+      <div class="panel"><h2>Twelve-week outline</h2><ol style="margin:0;padding-left:20px;line-height:1.8"><li>Goals, budget and responsibilities</li><li>College research and fit</li><li>Building a balanced list</li><li>Activities and recommendations</li><li>Personal statement: finding the story</li><li>Personal statement: drafting</li><li>Supplements that answer the question</li><li>Florida publics, SSAR and Bright Futures</li><li>Early action and decision strategy</li><li>Application check and submission</li><li>Scholarships and aid</li><li>Comparing offers and next steps</li></ol></div></div>
+    </div>
+
+    <div class="view" id="playbook">
+      <div class="topline"><h1>Sabal playbook</h1></div>
+      <div class="grid g2">
+        <div class="panel"><h2>Group sizes</h2><ul class="list"><li><span>Senior Application Program</span><b>16, pods of 4</b></li><li><span>Junior Planning Program</span><b>25</b></li><li><span>Florida Fast Track</span><b>20</b></li><li><span>Signature Review</span><b>Bonni only</b></li></ul></div>
+        <div class="panel"><h2>Standards</h2><ul class="ticks"><li>Reply to students within 2 business days</li><li>Student writes every word of the application</li><li>Bonni audits one session per coach each term and spot-checks college lists</li><li>No admission guarantees or claims of special access</li><li>Student files stay in the restricted folder, never in the community</li></ul></div>
+        <div class="panel"><h2>Templates</h2><ul class="list"><li><span>Kickoff meeting agenda</span><span class="pill">Doc</span></li><li><span>College list workbook</span><span class="pill">Sheet</span></li><li><span>Florida publics checklist (SSAR, residency, Bright Futures)</span><span class="pill">Doc</span></li><li><span>Essay feedback rubric</span><span class="pill">Doc</span></li></ul></div>
+        <div class="panel"><h2>Training</h2><ul class="list"><li><span>Sabal method (90 min)</span><span class="pill t">Done</span></li><li><span>Florida admissions deep dive</span><span class="pill t">Done</span></li><li><span>Values-aligned college research</span><span class="pill g">Due Jan</span></li></ul></div>
+      </div>
+    </div>
+
+    <div class="view" id="firm">
+      <div class="topline"><div><p class="kicker" style="margin:0">Founder view</p><h1>Firm tracker against the plan</h1></div><span class="sample">Sample bookings, model targets</span></div>
+      <div class="kpis" id="firm-kpis"></div>
+      <div class="panels">
+        <div class="panel"><h2>Bookings by program, toward the $500K plan</h2><div id="offer-bars"></div></div>
+        <div class="panel"><h2>Counselors</h2><ul class="list" id="team"></ul><p class="small" style="margin-top:12px">The $500K plan needs about 21 cohorts a year: roughly 4 part-time coaches plus Bonni's 50 Signature Reviews.</p></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/site.js"></script>
+<script src="portal.js"></script>
+<script>{
+  const P = window.PORTAL, u = P.require("counselor");
+  if (u) {
+    const links = [["today","Today"],["caseload","Your groups"],["lab","Curriculum"],["playbook","Playbook"]];
+    if (u.founder) links.push(["firm","Firm tracker"]);
+    P.shell(u, links);
+    document.getElementById("hello").textContent = "Good afternoon, " + u.name.split(" ")[0];
+    document.getElementById("role-line").textContent = u.founder ? "Founder and lead counselor" : "Sabal counselor";
+    const groups = u.founder
+      ? [["Summer B","Senior Application",15,16,10,12,"Thu 7:00 pm, workshop 11",0],["Fall A","Junior Planning",24,25,4,9,"Jan 12, session 5",0],["Signature Reviews","Bonni 1:1",11,50,0,0,"Caleb Price, call 1",0]]
+      : [["Summer B","Senior Application",15,16,10,12,"Tue pods B1 to B4",5],["Fall A","Junior Planning",24,25,4,9,"Jan 12, session 5",3],["Aug A","Florida Fast Track",20,20,4,4,"Complete",0]];
+    document.getElementById("case-rows").innerHTML = groups.map(([g,p,s,c,w,t,n,behind])=>{const pct=t?w/t*100:s/c*100; const warn=behind/s>.25; return `<tr><td>${g}</td><td>${p}</td><td>${s} of ${c}</td><td style="min-width:150px">${t?`Week ${w} of ${t}`:`${s} of ${c} booked`}<div class="bar"><i class="${warn?"warn":""}" style="width:${pct}%"></i></div></td><td>${n}</td></tr>`}).join("");
+    document.getElementById("k-fam").textContent = u.founder ? 39 : 59;
+    document.getElementById("k-fam-s").textContent = u.founder ? "Plus 11 Signature Reviews" : "Across 3 groups";
+    const wk = u.founder ? 22 : 11; document.getElementById("k-week").textContent = wk + " h";
+    const bar = document.getElementById("k-week-bar"); bar.style.width = (wk/30*100)+"%"; if (wk/30 >= .75) bar.classList.add("warn");
+    document.getElementById("k-warn").textContent = u.founder ? 2 : 3;
+    document.getElementById("sessions").innerHTML = (u.founder
+      ? [["Today 4:00 pm","Caleb Price","Signature Review, call 1","Zoom"],["Today 7:00 pm","Parents","Monthly member Q&A","Live"],["Tomorrow 10:00 am","Alex Rivera","Coach session audit","Zoom"],["Tomorrow 2:00 pm","Ava Martinez","Signature Review, written report","Async"]]
+      : [["Today 4:30 pm","Pod B2","Grove City and Samford supplements","Zoom"],["Today 5:30 pm","Pod B3","Personal statement endings","Zoom"],["Thu 7:00 pm","Summer B","Workshop 11: scholarships and aid","Live"]])
+      .map(([t,n,w,m])=>`<li><span>${t} · ${n}<small>${w}</small></span><span class="pill">${m}</span></li>`).join("");
+    if (u.founder) {
+      const k = [["Revenue target","$1,054,950","Group plus review plan"],["Booked, sample","$611,750","58% of target"],["Profit target","$516,700","After coach pay and costs"],["Needed for family plan","$213,166","Original model requirement"]];
+      document.getElementById("firm-kpis").innerHTML = k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="font-size:26px">${v}</div><div class="s">${s}</div></div>`).join("");
+      const offers = [["Senior Application Program",472000,236000],["Signature Review",175000,126000],["Junior Planning Program",149250,99500],["Family Membership",119200,74500],["Florida Fast Track",79500,39750],["Essay Review",60000,36000]];
+      document.getElementById("offer-bars").innerHTML = offers.map(([n,t,b])=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${n}</span><span>${"$"+b.toLocaleString()} of ${"$"+t.toLocaleString()}</span></div><div class="bar"><i style="width:${Math.min(100,b/t*100)}%"></i></div></div>`).join("");
+      document.getElementById("team").innerHTML = [["Bonni Klement","Founder · 11 of 50 reviews booked","n","Reviews"],["Alex Rivera","Coach · 3 groups","t","Room for 2"],["Open coach seat","Tampa Bay or Orlando","","Recruiting"],["Open coach seat","Jacksonville or South Florida","","Recruiting"]]
+        .map(([n,s,c,p])=>`<li><span>${n}<small>${s}</small></span><span class="pill ${c}">${p}</span></li>`).join("");
+    }
+  }
+}</script>
+</body>
+</html>

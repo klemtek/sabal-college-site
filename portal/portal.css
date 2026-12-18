@@ -1,0 +1,58 @@
+.login-band{background:var(--navy);padding:72px 0}
+.login-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}
+@media(max-width:860px){.login-grid{grid-template-columns:1fr}}
+.login-card{padding:28px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;min-height:44px;border-radius:999px;font:600 15px var(--sans);color:var(--navy);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.err{color:#a23b2a;font-size:14px;min-height:1em;margin:10px 0 0}
+.demo{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--muted)}
+.demo button{display:block;width:100%;text-align:left;margin-top:8px;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;font:14px var(--sans);color:var(--navy);cursor:pointer}
+.demo button:hover{border-color:var(--teal)}
+
+/* app shell */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:#cfd8e2;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side .brand{color:#fff;margin-bottom:24px}.side .brand span{color:#9fb0c0}
+.side a{color:#cfd8e2;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+.side a:hover,.side a[aria-current]{background:rgba(255,255,255,.08);color:#fff}
+.side a[aria-current]{box-shadow:inset 3px 0 var(--gold)}
+.side .who{margin-top:auto;font-size:13.5px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.side .who button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:8px 12px;margin-top:8px;cursor:pointer;min-height:40px;font:14px var(--sans)}
+.main{padding:28px clamp(16px,3vw,40px) 60px}
+.main h1{font-size:clamp(28px,3vw,38px)}
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.sample{font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);padding:4px 10px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .v{font:600 30px/1.1 var(--serif);color:var(--navy)}
+.kpi .l{font-size:14px;color:var(--muted)}
+.kpi .s{font-size:13.5px;color:var(--teal);margin-top:4px}
+.bar{height:10px;background:var(--cream-2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar i.warn{background:var(--gold)}
+.panels{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:21px;margin-bottom:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li:last-child{border-bottom:0}
+.list small{color:var(--muted);display:block}
+.pill{font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--cream);color:var(--navy);white-space:nowrap}
+.pill.t{background:#e3f1ef;color:var(--teal-2)}.pill.g{background:#f6edda;color:#7a5a1f}.pill.n{background:var(--navy);color:#fff}
+.task{display:flex;gap:10px;align-items:flex-start}
+.task input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.view{display:none}.view.on{display:block}
+.mobile-nav{display:none}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}
+  .side .brand{margin:0 auto 8px 0;width:100%}
+  .side a{padding:8px 10px;min-height:40px}
+  .side .who{margin:8px 0 0;width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+  .side .who button{margin:0}
+}
+.msg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.msg b{color:var(--navy)}.msg small{color:var(--muted);float:right}

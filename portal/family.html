@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family portal · Sabal College Advising</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="view" id="overview">
+      <div class="topline"><div><p class="kicker" style="margin:0">Class of 2027 · Senior Application Program, Summer cohort B</p><h1 id="hello">Welcome back</h1></div><span class="sample">Preview with sample data</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Program progress</div><div class="v">Week 10 <small style="font-size:16px">of 12</small></div><div class="bar"><i style="width:83%"></i></div></div>
+        <div class="kpi"><div class="l">Applications submitted</div><div class="v">3 <small style="font-size:16px">of 8</small></div><div class="bar"><i style="width:37.5%"></i></div></div>
+        <div class="kpi"><div class="l">Next meeting</div><div class="v" style="font-size:22px">Tue, Jan 5</div><div class="s">4:30 pm · Essay pod · Coach Alex</div></div>
+        <div class="kpi"><div class="l">Next deadline</div><div class="v" style="font-size:22px">Jan 15</div><div class="s">Hillsdale College, regular decision</div></div>
+      </div>
+      <div class="panels">
+        <div>
+          <div class="panel"><h2>This week</h2><ul class="list" id="tasks"></ul></div>
+          <div class="panel"><h2>Upcoming deadlines</h2><ul class="list" id="deadlines"></ul></div>
+        </div>
+        <div>
+          <div class="panel"><h2>Your coach</h2>
+            <div style="display:flex;gap:14px;align-items:center"><div style="width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:600 22px var(--serif)">AR</div><div><b>Alex Rivera</b><br><span class="small">Sabal coach · replies within 2 business days</span></div></div>
+            <a class="btn btn-primary" href="#messages" style="width:100%;margin-top:16px">Message your coach</a>
+            <a class="btn btn-ghost" href="#meetings" style="width:100%;margin-top:10px">See the schedule</a>
+          </div>
+          <div class="panel"><h2>Program</h2><ul class="list">
+            <li><span>Senior Application Program<small>12 weeks · group of 16 · pod of 4</small></span><span class="pill t">Active</span></li>
+            <li><span>Signature Review with Bonni<small>Opens after week 12</small></span><span class="pill g">Booked</span></li>
+            <li><span>Payments<small>3 of 3 paid</small></span><span class="pill">$5,950</span></li>
+            <li><span>Family Membership<small>Included through Jun 2027</small></span><span class="pill">Included</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="colleges">
+      <div class="topline"><h1>College list</h1><span class="sample">Sample data</span></div>
+      <div class="panel scroll"><table><thead><tr><th>College</th><th>Fit</th><th>Plan</th><th>Deadline</th><th>Status</th></tr></thead><tbody id="college-rows"></tbody></table></div>
+    </div>
+
+    <div class="view" id="meetings">
+      <div class="topline"><h1>Sessions</h1><span class="sample">Sample data</span></div>
+      <div class="panels"><div class="panel"><h2>Upcoming</h2><ul class="list">
+        <li><span>Tue, Jan 5 · 4:30 pm<small>Essay pod: Grove City and Samford supplements</small></span><span class="pill t">Pod</span></li>
+        <li><span>Thu, Jan 7 · 7:00 pm<small>Workshop 11: Scholarships and aid</small></span><span class="pill">Group</span></li>
+        <li><span>Jan 18 to Feb 5<small>Signature Review with Bonni, two calls</small></span><span class="pill g">1:1</span></li></ul></div>
+      <div class="panel"><h2>Replays</h2><p class="small">Every group workshop is recorded. Missed one? Watch the replay and post questions for the next pod.</p><a class="btn btn-primary" href="#meetings">Watch replays</a></div></div>
+    </div>
+
+    <div class="view" id="documents">
+      <div class="topline"><h1>Documents</h1><span class="sample">Sample data</span></div>
+      <div class="panel"><ul class="list">
+        <li><span>Personal statement, draft 3<small>Comments from Coach Alex, Dec 12</small></span><span class="pill g">Feedback ready</span></li>
+        <li><span>Activities list<small>Updated Dec 2</small></span><span class="pill t">Final</span></li>
+        <li><span>Bright Futures service hours log<small>112 of 100 hours</small></span><span class="pill t">Complete</span></li>
+        <li><span>Unofficial transcript<small>Uploaded Sep 4</small></span><span class="pill">PDF</span></li>
+        <li><span>College planning roadmap<small>Written plan from the kickoff meeting</small></span><span class="pill">PDF</span></li></ul></div>
+    </div>
+
+    <div class="view" id="messages">
+      <div class="topline"><h1>Messages</h1><span class="sample">Sample data</span></div>
+      <div class="panel">
+        <div class="msg"><small>Dec 12</small><b>Coach Alex</b><p style="margin:6px 0 0">Ava, great progress on draft 3. My comments are in Documents. Focus on the last paragraph before Tuesday.</p></div>
+        <div class="msg"><small>Dec 10</small><b>Maria</b><p style="margin:6px 0 0">Do we need to send SAT scores to UF, or is the SSAR enough?</p></div>
+        <form id="msg-form"><label>New message<textarea id="msg-text" placeholder="Write to your coach"></textarea></label><button class="btn btn-primary">Send</button><p class="small" id="msg-ok"></p></form>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/site.js"></script>
+<script src="portal.js"></script>
+<script>{
+  const P = window.PORTAL, u = P.require("family");
+  if (u) {
+    P.shell(u, [["overview","Overview"],["colleges","College list"],["meetings","Sessions"],["documents","Documents"],["messages","Messages"]]);
+    document.getElementById("hello").textContent = "Welcome back, " + u.name.split(" ")[0];
+    const tasks = [["Revise personal statement ending (Ava)", false],["Send SAT scores to Hillsdale and Grove City", false],["Finish Samford supplement draft", false],["Confirm SSAR matches transcript", true]];
+    const tEl = document.getElementById("tasks");
+    tEl.innerHTML = tasks.map(([t,d],i)=>`<li><label class="task${d?" done":""}" style="margin:0;font-weight:400;color:var(--ink)"><input type="checkbox" id="task-${i}"${d?" checked":""}><span>${P.esc(t)}</span></label></li>`).join("");
+    tEl.addEventListener("change", e => e.target.closest(".task").classList.toggle("done", e.target.checked));
+    document.getElementById("deadlines").innerHTML = [["Jan 15","Hillsdale College","Regular decision"],["Jan 15","Grove City College","Regular decision"],["Feb 1","Samford University","Scholarship priority"],["Mar 1","Bright Futures","FFAA application"]]
+      .map(([d,c,n])=>`<li><span>${c}<small>${n}</small></span><span class="pill g">${d}</span></li>`).join("");
+    const cols = [["University of Florida","Target","Early action","Nov 1","Submitted","t"],["Florida State University","Likely","Early action","Oct 15","Admitted","n"],["New College of Florida","Likely","Rolling","Mar 1","Submitted","t"],["Hillsdale College","Reach","Regular","Jan 15","In progress","g"],["Grove City College","Target","Regular","Jan 15","In progress","g"],["Samford University","Target","Regular","Feb 1","In progress","g"],["Baylor University","Target","Regular","Feb 1","Not started",""],["Wheaton College (IL)","Reach","Regular","Jan 10","Removed",""]];
+    document.getElementById("college-rows").innerHTML = cols.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[5]}">${r[4]}</span></td></tr>`).join("");
+    document.getElementById("msg-form").addEventListener("submit", e => { e.preventDefault(); document.getElementById("msg-ok").textContent = "Preview only: messages are not sent."; document.getElementById("msg-text").value = ""; });
+  }
+}</script>
+</body>
+</html>

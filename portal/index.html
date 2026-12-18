@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in · Sabal College Advising</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-root="../" data-page="portal">
+<div id="site-head"></div>
+<section class="login-band">
+  <div class="wrap login-grid">
+    <div>
+      <p class="kicker" style="color:var(--gold)">Sabal portal</p>
+      <h1 style="color:#fff">Everything for your college plan, in one place.</h1>
+      <ul class="ticks" style="color:#e8edf2"><li>Families: this week's tasks, deadlines, college list, hours used and messages</li><li>Counselors: caseload, hours, sessions and the Sabal playbook</li></ul>
+    </div>
+    <div class="card login-card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-family" aria-selected="true">Family</button>
+        <button role="tab" id="tab-counselor" aria-selected="false">Counselor</button>
+      </div>
+      <form id="login">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" style="width:100%">Log in</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+      <div class="demo">
+        <b>Preview accounts</b> (sample data, any password):
+        <button type="button" data-u="parent@demo.sabal" data-r="family">Family: parent@demo.sabal</button>
+        <button type="button" data-u="bonni@demo.sabal" data-r="counselor">Founder: bonni@demo.sabal</button>
+        <button type="button" data-u="counselor@demo.sabal" data-r="counselor">Counselor: counselor@demo.sabal</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="site-foot"></div>
+<script src="../assets/js/site.js"></script>
+<script src="portal.js"></script>
+<script>{
+  let role = location.hash === "#counselor" ? "counselor" : "family";
+  const tabs = {family:document.getElementById("tab-family"), counselor:document.getElementById("tab-counselor")};
+  const setRole = r => { role = r; for (const k in tabs) tabs[k].setAttribute("aria-selected", k===r); };
+  setRole(role);
+  tabs.family.onclick = () => setRole("family");
+  tabs.counselor.onclick = () => setRole("counselor");
+  document.querySelectorAll(".demo button").forEach(b => b.onclick = () => {
+    setRole(b.dataset.r); document.getElementById("email").value = b.dataset.u; document.getElementById("password").value = "preview"; document.getElementById("password").focus();
+  });
+  document.getElementById("login").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const user = window.PORTAL.login(email, role);
+    if (!user) { document.getElementById("err").textContent = "In the preview, use one of the sample accounts below for the " + role + " tab."; return; }
+    location.href = user.role === "family" ? "family.html" : "counselor.html";
+  });
+}</script>
+</body>
+</html>

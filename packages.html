@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programs and pricing · Sabal College Advising</title>
+<meta name="description" content="Small-group college application programs for Florida families, plus Signature Review by founder Bonni Klement and a $149 Family Membership.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="packages">
+<div id="site-head"></div>
+
+<section style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Programs and pricing</p>
+      <h1>Small groups that do the work, and an expert review at the end.</h1>
+      <p class="lede">Students learn faster alongside peers on the same timeline. Every program is led by a trained Sabal coach using Bonni's curriculum, and seniors can add Bonni's Signature Review before they submit.</p>
+    </div>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+
+<section class="band-cream2" id="start">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Start here</p><h2>Two easy ways to begin</h2></div>
+    <div class="grid g2">
+      <div class="card" id="membership"><h3>Family Membership</h3><div class="amt" style="font-size:32px">$149<small> per year, per household</small></div>
+        <ul class="ticks"><li>On-demand College Planning Course, grades 8 to 12</li><li>Florida deadline planner, checklists and templates</li><li>Monthly live Q&amp;A with Bonni</li><li>Moderated parent community</li></ul>
+        <p class="small">Group guidance only: no private reviews or direct messages. Included with every program.</p></div>
+      <div class="card"><h3>Free monthly webinar</h3><div class="amt" style="font-size:32px">$0<small> live online</small></div>
+        <ul class="ticks"><li>One timely topic each month, such as "Building a smart college list"</li><li>Live questions answered</li><li>Grade-by-grade checklist for everyone who attends</li><li>A clear next step, with no pressure</li></ul>
+        <p class="small"><a href="contact.html">Ask for the next date</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="kicker">Add-ons</p>
+      <h2>Add support where you need it</h2>
+      <p class="lede">Every add-on is optional. Most students in the Senior Program need nothing else.</p>
+    </div>
+    <div class="price-list" id="addons"></div>
+  </div>
+</section>
+
+<section class="band-cream2">
+  <div class="wrap">
+    <div class="head"><h2>Compare programs</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Florida Fast Track</th><th>Junior Planning</th><th>Senior Application</th><th>Signature Review</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>$795</td><td>$995 per year</td><td>$2,950</td><td>$3,500 ($3,000 with Senior)</td></tr>
+          <tr><td>Format</td><td>Group of 20</td><td>Group of 25</td><td>Group of 16, pods of 4</td><td>1:1 with Bonni</td></tr>
+          <tr><td>Length</td><td>4 weeks</td><td>Sept to May</td><td>12 weeks</td><td>About 3 weeks</td></tr>
+          <tr><td>Best for</td><td>Florida publics only</td><td>Grades 10 and 11</td><td>Rising seniors</td><td>Seniors before submitting</td></tr>
+          <tr><td>Essay feedback</td><td>Personal statement</td><td>Brainstorm</td><td>Weekly pod + coach</td><td>Two rounds by Bonni</td></tr>
+          <tr><td>Led by</td><td>Sabal coach</td><td>Sabal coach</td><td>Sabal coach</td><td>Bonni</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions families ask</h2>
+    <details><summary>Why groups instead of one-on-one counseling?</summary><p>Most of the application work is the same for every student: a timeline, research, an honest list, strong essays and careful checks. Doing it together keeps students on pace, costs families far less, and still gives each student personal feedback in a small essay pod.</p></details>
+    <details><summary>Will my student get individual attention?</summary><p>Yes. Senior Program students meet weekly in a pod of four with their coach, who gives feedback on their own essays and list. For a full expert review, add Bonni's Signature Review.</p></details>
+    <details><summary>Why is Signature Review limited?</summary><p>Bonni reviews every application herself, so she takes 50 a year. Reserve early: spring and summer fill first.</p></details>
+    <details><summary>Do you guarantee admission?</summary><p>No. No honest counselor can. We guarantee a clear plan, careful feedback and a student who owns their applications.</p></details>
+    <details><summary>Who writes the essays?</summary><p>Your student does. We coach and give feedback, but we never write or rewrite application work.</p></details>
+  </div>
+</section>
+
+<section class="band-navy">
+  <div class="wrap split">
+    <div><h2>Not sure which program fits?</h2><p class="lede">Book a free 20-minute fit call. We'll recommend the simplest option that gets your student where they want to go.</p></div>
+    <div><a class="btn btn-light" href="contact.html">Book a fit call</a></div>
+  </div>
+</section>
+
+<div id="site-foot"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/packages.js"></script>
+<script>{
+  document.getElementById("tiers").innerHTML = window.renderTiers(true);
+  document.getElementById("addons").innerHTML = window.ADDONS.map(([n,p,d])=>`<div><span>${n}<small>${d}</small></span><b>${p}</b></div>`).join("");
+}</script>
+</body>
+</html>

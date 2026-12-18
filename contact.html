@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a fit call · Sabal College Advising</title>
+<meta name="description" content="Book a free 20-minute fit call with Sabal College Advising.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<div id="site-head"></div>
+
+<section>
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="kicker">Contact</p><h1>Book a free 20-minute fit call.</h1>
+      <p class="lede">Tell us a little about your student. We'll reply within one business day with times to talk and an honest recommendation, even if that's just our free checklist.</p>
+      <ul class="ticks"><li>In person in Florida or online anywhere</li><li>After-school and evening times available</li><li>No pressure and no long sales pitch</li></ul>
+      <p class="note" id="pkg-note" hidden></p>
+    </div>
+    <form class="card" data-form="contact" data-demo="Thanks! We'll reply within one business day with times for your fit call.">
+      <div class="row"><label>Parent name<input id="c-name" name="name" autocomplete="name" required></label><label>Email<input id="c-email" name="email" type="email" autocomplete="email" required></label></div>
+      <div class="row"><label>Phone<input id="c-phone" name="phone" type="tel" autocomplete="tel"></label><label>Student grade<select id="c-grade" name="grade"><option>8th</option><option>9th</option><option>10th</option><option selected>11th</option><option>12th</option></select></label></div>
+      <div class="row"><label>High school<input id="c-school" name="high_school"></label><label>Interested in<select id="c-pkg" name="interest"><option value="">Not sure yet</option><option value="membership">Family Membership</option><option value="fasttrack">Florida Fast Track</option><option value="junior">Junior Planning Program</option><option value="senior">Senior Application Program</option><option value="review">Signature Review</option></select></label></div>
+      <label>What would help most right now?<textarea id="c-msg" name="message"></textarea></label>
+      <button class="btn btn-primary" style="width:100%">Request my fit call</button>
+      <div class="form-ok" role="status"></div>
+    </form>
+  </div>
+</section>
+<div id="site-foot"></div>
+<script src="assets/js/site.js"></script>
+<script>{
+  const k=(location.hash||"").slice(1), s=document.getElementById("c-pkg");
+  if(k && [...s.options].some(o=>o.value===k)){ s.value=k; }
+}</script>
+</body>
+</html>
